@@ -90,7 +90,7 @@ plt.show()
 ```
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_7_0.png'>
+<img alt="مدرجان لأوزان المواليد لأمهات مدخنات وغير مدخنات" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_7_0.png'>
 </p>
 
 يبدو أن متوسط وزن المواليد من الأمهات المدخنات أقل من وزن المواليد للأمهات غير المدخنات. هل هذا الاختلاف حدث بشكل عشوائي؟ نحاول الإجابة على هذا السؤال باستخدام اختبار الفرضية.
@@ -180,7 +180,7 @@ diff_hist.set_title("Distribution of Birth Weight Differences");
 ```
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_17_0.png'>
+<img alt="مدرج تكراري لفروقات الوزن في اختبار التبادل، يتركز حول 0" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_17_0.png'>
 </p>
 
 من المنطقي أن يتمحور توزيع الفرق في المتوسطات حول الرقم 9 بما أن المجموعتين يجب أن يكون لها نفس المتوسط في فرضية العدم.
@@ -212,7 +212,7 @@ p_value
 - حساب الفائدة الإحصائية لكل عينة تمهيدية. يطلق عليها الإحصائية التمهيدية، والتوزيع التجريبي لهذه الإحصائية التمهيدية هي تقريب لتوزيع العينة في الإحصائية التمهيدية.
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/Bootstrap_25_0.png'>
+<img alt="خطوات التمهيد: من المجتمع إلى عينة ثم إعادة أخذ العينات، وجميعها متشابهة التوزيع" src='{{ site.baseurl }}/img/appendix-b/Bootstrap_25_0.png'>
 </p>
 
 قد نستخدم توزيع عينات التمهيد لإنشاء فترات الثقة والتي نستخدمها لتوقع قيمة متغير المجتمع الإحصائي.
@@ -251,7 +251,7 @@ mean_diff.set_title("Distribution of Birth Weight Differences");
 ```
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_28_0.png'>
+<img alt="مدرج تكراري لفروقات الوزن بالتمهيد، يتركز حول سالب 9" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_28_0.png'>
 </p>
 
 أخيراً، لإيجاد فاصل ثقة بنسبة 95% نوجد النسب المئوية الـ 2.5 و الـ 97.5 في الإحصائية التمهيدية:
@@ -279,7 +279,7 @@ mean_diff.set_title("Distribution of Birth Weight Differences");
 أحد الأمثلة الواضحة لاستنتاجات التبادل هو في بيانات تقييم الطلاب للتدريس Student Evaluation of Teaching (SET) بواسطة بورنق، أوتوبوني و ستارك (2016). في هذه الدراسة، 47 طالبًا تم توزيعهم بشكل عشوائي على واحد من أربع أقسام. هناك معلمان يدرسان قسمين؛ إحدى المعلمين ذكر والآخر أنثى. في قسمين، تم التعريف بالمعلمان باستخدام أسمائهم الحقيقية. في الأقسام الأخرى تبادل المعلمان الأسماء.
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_4_0.png'>
+<img alt="تقسيم الطلاب إلى أربع مجموعات حسب جنس المعلم الحقيقي والمتصور" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_4_0.png'>
 </p>
 
 لم يقابل الطلاب المعلمان وجهاً لوجه. كان التفاعل بين الطلاب والمعلمان ألكترونياً. تم تنسيق إعادة الواجبات إلى الطلاب مع الدرجات والملاحظات في نفس الوقت بين المعلمان. أيضاً لدى المعلمان نفس المستوى من الخبرة. في نهاية الفصل، قيّم الطلاب المعلمان في أدائهم لتصحيح الواجبات وإعادتها لهم. أراد المؤلف أن يتحقق إذا كان للجنس تأثير على تقييم الطلاب للتدريس.
@@ -398,7 +398,7 @@ plt.show()
 ```
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_15_0.png'>
+<img alt="رسم شريطي لمتوسط التقييم حسب جنس المعلم الحقيقي والمتصور، يزيد لمن يُظن أنه ذكر" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_15_0.png'>
 </p>
 
 ### تطبيق التجربة
@@ -451,7 +451,7 @@ plt.axvline(observed_difference, c='r', linestyle='--');
 ```
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_24_1.png'>
+<img alt="مدرج تكراري لفروقات التقييم مع خط أحمر عند القيمة المشاهدة قرب سالب 0.8" src='{{ site.baseurl }}/img/appendix-b/hyp_introduction_part2_24_1.png'>
 </p>
 
 من عملية الحساب التالية، نجد أن القيم الـ1000 التي قمنا بمحاكاتها للبيانات، 18 فقط كان الفرق فيها عالي كالتي رأيناها. لذا، قيمة الاحتمالية p-value أقل من قيمة الفصل 0.05 لذا نرفض فرضية العدم ونفضل الفرضية البديلة:

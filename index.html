@@ -1,10 +1,36 @@
 ---
 layout: default
 ---
+{% assign longest = 0 %}
+{% for chapter in site.posts %}
+  {% assign words = chapter.content | strip_html | number_of_words %}
+  {% if words > longest %}{% assign longest = words %}{% endif %}
+{% endfor %}
 
-<div id="content" class="content">
+<h1 class="home-title">{{ site.title }}</h1>
 
-<h1>{{ site.title }}</h1>
+<p class="home-lead">النسخة العربية من كتاب مادة داتا 100 في جامعة كاليفورنيا - بيركلي. يبدأ من تشكيل السؤال وتنظيف البيانات، وينتهي ببناء النماذج واختبارها، مع أكواد بايثون في كل خطوة.</p>
+
+<div class="home-actions">
+  <a class="button button-main" href="{{ site.baseurl }}/chapter1">ابدأ من الفصل الأول</a>
+  <a class="button" href="{{ site.baseurl }}/PrinciplesandTechniquesofDataScience-Arabic.pdf">تحميل الكتاب PDF</a>
+</div>
+
+<h2>فصول الكتاب</h2>
+<p class="chart-note">طول الشريط يوضح طول الفصل مقارنة ببقية الفصول.</p>
+
+<ol class="chapters">
+{% for chapter in site.posts reversed %}
+  {% if chapter.appendix %}</ol>
+
+<h2>ملحقات</h2>
+<ol class="chapters">{% endif %}
+  {% if chapter.chapter_number %}
+  {% assign words = chapter.content | strip_html | number_of_words %}
+  <li><a href="{{ site.baseurl }}{{ chapter.url }}"><span class="number">{{ chapter.chapter_number }}</span><span>{{ chapter.title }}</span><span class="bar" style="width: {{ words | times: 100 | divided_by: longest | at_least: 2 }}%"></span></a></li>
+  {% endif %}
+{% endfor %}
+</ol>
 
 {% for chapter in site.posts reversed %}
   <a name="{{ forloop.index }}"></a>
@@ -13,5 +39,3 @@ layout: default
     {{ chapter.content }}
   {% endif %}
 {% endfor %}
-
-</div>

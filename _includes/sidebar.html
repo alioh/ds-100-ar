@@ -1,0 +1,28 @@
+{% comment %} include.single_page: links point to headings in the full book page {% endcomment %}
+<nav id="sidebar" class="sidebar" dir="rtl" aria-label="فهرس الكتاب">
+    <button id="sidebar-close" class="sidebar-close" type="button">إغلاق الفهرس &times;</button>
+    <ul>
+        <li{% if page.url == '/' %} class="current"{% endif %}><div class="row"><a href="{{ site.baseurl }}/">الصفحة الرئيسية</a></div></li>
+    </ul>
+    <hr>
+    <ul>
+        {% for chapter in site.posts reversed %}
+        {% if chapter.appendix %}<li class="part">ملحقات</li>{% endif %}
+        {% assign base = site.baseurl | append: chapter.url %}
+        {% if include.single_page %}{% assign base = '' %}{% endif %}
+        <li{% if chapter.url == page.url %} class="current"{% endif %}>
+            <div class="row">
+                <a href="{% if include.single_page %}#{{ chapter.title }}{% else %}{{ base }}{% endif %}"{% if chapter.url == page.url %} aria-current="page"{% endif %}>{% if chapter.chapter_number %}<span class="number">{{ chapter.chapter_number }}.</span>{% endif %}{{ chapter.title }}</a>
+                {% if chapter.chapter_lessons %}<button class="lessons-toggle" type="button" aria-label="أقسام {{ chapter.title }}" aria-expanded="{% if chapter.url == page.url %}true{% else %}false{% endif %}"><i class="fa fa-angle-left" aria-hidden="true"></i></button>{% endif %}
+            </div>
+            {% if chapter.chapter_lessons %}
+            <ul class="lessons"{% unless chapter.url == page.url %} hidden{% endunless %}>
+                {% for lesson in chapter.chapter_lessons %}<li><a href="{{ base }}#{{ lesson[1] }}">{{ lesson[1] }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </li>
+        {% if chapter.add_line %}<li aria-hidden="true"><hr></li>{% endif %}
+        {% endfor %}
+    </ul>
+</nav>

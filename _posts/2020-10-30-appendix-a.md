@@ -17,7 +17,7 @@ layout: default
 تعرف المتّجه بطولها و اتجاهها: [📝][aVector]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/vectors.png'>
+<img alt="ثلاثة متجهات x و y و z في أماكن مختلفة" src='{{ site.baseurl }}/img/appendix-a/vectors.png'>
 </p>
 
 لاحظ أن المتّجه $ \vec{x} $ و $ \vec{y} $ بنفس الطول والاتجاه. لذا هما متجهتان متساويتان.
@@ -27,7 +27,7 @@ layout: default
 الزيادة في المتّجه يعني التعديل في طولها: [📝][bVector]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/scaling.png'>
+<img alt="ضرب المتجه x في 2 وفي سالب نصف يغير طوله واتجاهه" src='{{ site.baseurl }}/img/appendix-a/scaling.png'>
 </p>
 
 لاحظ أن $ \vec{2x} $ و $ \vec{y} $ لديهما نفس الاتجاه ولكن بأطوال مختلفة. لذا هما غير متساويان.
@@ -35,7 +35,7 @@ layout: default
 لجمع متّجهتان $ \vec{y} + \vec{z} $، نأخذ خطوة بحسب طول $ \vec{y} $، ثم مباشرة نأخذ خطوة بحسب طول $ \vec{z} $ (أو العكس). يطلق على هذه الخطوات طريقة المثلث، فيها تربط بداية المتّجه الأولى بنهاية المتّجه الثانية.
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/adding.png'>
+<img alt="جمع المتجهين y و z بوضعهما على شكل متسلسل" src='{{ site.baseurl }}/img/appendix-a/adding.png'>
 </p>
 
 ## رموز المتّجهات
@@ -43,7 +43,7 @@ layout: default
 يتم تمثيل المتّجهات عادة بالإحداثيات الديكاَرتية Cartesian Coordinates: [📝][CartesianCoordinates] [📝][VectorNotation]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/notation.png'>
+<img alt="المتجهات x و y و z تبدأ من نقطة واحدة" src='{{ site.baseurl }}/img/appendix-a/notation.png'>
 </p>
 
 $$
@@ -62,7 +62,7 @@ $$
 $$
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/notation_arithmetic.png'>
+<img alt="العمليات الحسابية على المتجهات: جمع 2x مع سالب نصف z" src='{{ site.baseurl }}/img/appendix-a/notation_arithmetic.png'>
 </p>
 
 يمكن الزيادة والإضافة في المتّجهات على شكل أجزاء:
@@ -100,7 +100,7 @@ $$ \{ c_1 \ \vec{v_1} + c_2 \ \vec{v_2} + \dots + c_p \ \vec{v_p} \ : \ \forall 
 عند الربط بين نهاية متّجهتان معاً دون التعديل في اتجاهها، يمكن قياس الزاوية بينهما: [📝][AngleBetweenVectors]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/angle.png'>
+<img alt="الزاوية ثيتا بين متجهين" src='{{ site.baseurl }}/img/appendix-a/angle.png'>
 </p>
 
 ## طول المتّجه
@@ -110,7 +110,7 @@ $$ \{ c_1 \ \vec{v_1} + c_2 \ \vec{v_2} + \dots + c_p \ \vec{v_p} \ : \ \forall 
 نتذكر طريقة المثلث لجمع متّجهتان. إذا قمنا بإضافة متّجهتان عاموديتان $ \vec{a} + \vec{b} $ في $ \mathbb{R}^2 $، فإننا نعلم أن المتّجه الناتجة هي الوتر. في هذه الحالة، نعلم أيضاً أن طول $ \vec{a} + \vec{b} $ سيكون مطابقاً لنظرية فيثاغورس: $ \sqrt{a^2 + b^2} $: [📝][LengthOfVectors]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/length.png'>
+<img alt="طول المتجه كوتر في مثلث قائم الزاوية" src='{{ site.baseurl }}/img/appendix-a/length.png'>
 </p>
 
 المعادلة العامة لطول $ \vec{v} \in \mathbb{R}^n $: 
@@ -142,7 +142,7 @@ $$
 $$ dist(\vec{x},\vec{y}) \quad = \quad || \vec{x} - \vec{y} || $$ 
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/distance.png'>
+<img alt="المسافة بين المتجهين x و y هي طول المتجه x ناقص y" src='{{ site.baseurl }}/img/appendix-a/distance.png'>
 </p>
 
 ## المتّجهات المتعامدة
@@ -154,7 +154,7 @@ $$ dist(\vec{x},\vec{y}) \quad = \quad || \vec{x} - \vec{y} || $$
 لإسقاط متّجهة $ \vec{x} $ على متّجه أخرى $ \vec{y} $، فنحن نريد إيجاد $ k\vec{y} $ الأقرب إلى $ \vec{x} $: [📝][ProjectionVectors]
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/projection.png'>
+<img alt="إسقاط المتجه x على المتجه y" src='{{ site.baseurl }}/img/appendix-a/projection.png'>
 </p>
 
 بناءًا على نظرية فيثاغورس، نعلم أن $ k $ يجب أن تكون العدد الذي فيه $ \vec{x} - k \ \vec{y} $ عاموديه إلى $ \vec{y} $، إذاً $ k\vec{y} $ هي الإسقاط (المتعامد) لـ $ \vec{x} $ على $ \vec{y} $.
@@ -162,7 +162,7 @@ $$ dist(\vec{x},\vec{y}) \quad = \quad || \vec{x} - \vec{y} || $$
 بنفس الطريقة، لإسقاط متّجه $ \vec{x} $ على أي فضاء المتجهات ممتد بواسطة أي مجموعه من المتّجهات $ \\{\vec{v_1}, \vec{v_2}, \dots, \vec{v_p}\\} $، فلا نزال نحتاج لإيجاد التركيبات الخطية المحتملة $ \\{ k_1 \ \vec{v_1} + k_2 \ \vec{v_2} + \dots + k_p \ \vec{v_p}\\} $ الأقرب إلى $ \vec{x} $:
 
 <p align="center"> 
-<img src='{{ site.baseurl }}/img/appendix-a/proj2d.png'>
+<img alt="إسقاط المتجه x على المستوى V" src='{{ site.baseurl }}/img/appendix-a/proj2d.png'>
 </p>
 
 

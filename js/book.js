@@ -13,28 +13,6 @@ $( document ).ready(function() {
     set_theme(theme);
 
 
-    var KEY_CODES = {
-        PREVIOUS_KEY: 37,
-        NEXT_KEY: 39
-    };
-
-    $(document).on('keydown', function (e) {
-        switch (e.keyCode) {
-            case KEY_CODES.NEXT_KEY:
-                e.preventDefault();
-                if($('.nav-chapters.next').length) {
-                    window.location.href = $('.nav-chapters.next').attr('href');
-                }
-                break;
-            case KEY_CODES.PREVIOUS_KEY:
-                e.preventDefault();
-                if($('.nav-chapters.previous').length) {
-                    window.location.href = $('.nav-chapters.previous').attr('href');
-                }
-                break;
-        }
-    });
-
     // Interesting DOM Elements
     var html = $("html");
     var sidebar = $("#sidebar");
@@ -90,10 +68,10 @@ $( document ).ready(function() {
     });
 
 
-    // Scroll sidebar to current active section
-    var activeSection = sidebar.find(".active");
-    if(activeSection.length) {
-        sidebar.scrollTop(activeSection.offset().top);
+    // Scroll sidebar to the current chapter
+    var current = sidebar.find(".current").get(0);
+    if (current) {
+        sidebar.scrollTop(current.offsetTop - 80);
     }
 
 
@@ -113,18 +91,20 @@ $( document ).ready(function() {
             $('.theme-popup').remove();
         } else {
             var popup = $('<div class="theme-popup"></div>')
-                .append($('<div class="theme" id="light">ابيض رصاصي <span class="default">(الإفتراضي)</span><div>'))
-                .append($('<div class="theme" id="rust">بني صدائي</div>'))
-                .append($('<div class="theme" id="coal">أسود فحمي</div>'))
-                .append($('<div class="theme" id="navy">أزرق بحري</div>'));
+                .append($('<button type="button" class="theme" id="light">ابيض رصاصي</button>'))
+                .append($('<button type="button" class="theme" id="rust">بني صدائي</button>'))
+                .append($('<button type="button" class="theme" id="coal">أسود فحمي</button>'))
+                .append($('<button type="button" class="theme" id="navy">أزرق بحري</button>'));
 
 
             popup.insertAfter(this);
+            $('#' + localStorage.getItem('theme')).attr('aria-pressed', 'true');
 
             $('.theme').click(function(){
                 var theme = $(this).attr('id');
 
                 set_theme(theme);
+                $('.theme-popup').remove();
             });
         }
 
@@ -136,10 +116,10 @@ $( document ).ready(function() {
             $('.theme-popup').remove();
         } else {
             var popup = $('<div class="theme-popup"></div>')
-                .append($('<a id="share-button" href="https://twitter.com/intent/tweet?text=%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA%20%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA&url=https://ds100.alioh.com/%20@alioh&hashtags=%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA" target="_blank"><i class="fa fa-twitter" title="المشاركة في تويتر"></i></a> '))
-                .append($('<a id="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://ds100.alioh.com/" target="_blank"><i class="fa fa-linkedin" title="المشاركة في لينكد ان"></i></a> '))
-                .append($('<a id="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fds100.alioh.com%2F" target="_blank"><i class="fa fa-facebook" title="المشاركة في فيس بوك"></i></a> '))
-                .append($('<a id="share-button" href="https://github.com/alioh/ds-100-ar" target="_blank"><i class="fa fa-github" title="صفحة الكتاب في قيت هب"></i></a>'));
+                .append($('<a class="tool" href="https://twitter.com/intent/tweet?text=%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA%20%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA&url=https://ds100.alioh.com/%20@alioh&hashtags=%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA" target="_blank"><i class="fa fa-twitter" title="المشاركة في تويتر"></i></a> '))
+                .append($('<a class="tool" href="https://www.linkedin.com/sharing/share-offsite/?url=https://ds100.alioh.com/" target="_blank"><i class="fa fa-linkedin" title="المشاركة في لينكد ان"></i></a> '))
+                .append($('<a class="tool" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fds100.alioh.com%2F" target="_blank"><i class="fa fa-facebook" title="المشاركة في فيس بوك"></i></a> '))
+                .append($('<a class="tool" href="https://github.com/alioh/ds-100-ar" target="_blank"><i class="fa fa-github" title="صفحة الكتاب في قيت هب"></i></a>'));
             popup.insertAfter(this);
 
             $('.theme').click(function(){
@@ -151,18 +131,25 @@ $( document ).ready(function() {
 
     });
 
-    // hide all items with id 'hidden_item'
-    $('#hidden_item').hide();
+    // Offer the way back up only after some scrolling
+    $(window).on("scroll", function(){
+        $(".go-back-top").toggleClass("shown", $(window).scrollTop() > 800);
+    });
 
-    // click to show itmes inside list
-    $(".chapter_title").click(function(){
-        $(this).next("ul").toggle("slow");
-      });
+    // Show or hide the lessons of a chapter in the sidebar
+    $(".lessons-toggle").click(function(){
+        var lessons = $(this).closest("li").children(".lessons");
+        var open = lessons.prop("hidden");
+        lessons.prop("hidden", !open);
+        $(this).attr("aria-expanded", open);
+    });
 
-    // click to show itmes inside list
-    $(".chapter_title").click(function(){
-        $(this).next("a").toggle("slow");
-        });
+    // Close the theme and share menus when clicking elsewhere
+    $(document).click(function(e){
+        if (!$(e.target).closest(".theme-popup, #theme-toggle, #share-toggle").length) {
+            $(".theme-popup").remove();
+        }
+    });
 
     function set_theme(theme) {
         if (theme == 'coal' || theme == 'navy') {

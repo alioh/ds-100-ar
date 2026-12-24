@@ -1,0 +1,682 @@
+/* Look of the book. Loaded after main.css, which holds the base layout.
+   The accent and code colours follow the Seaborn palette used in the book's charts. */
+
+:root {
+  --bg: #ffffff;
+  --text: #2a2f36;
+  --muted: #5c6470;
+  --surface: #f3f6fa;
+  --line: #d9e0e9;
+  --accent: #35598f;
+  --accent-text: #ffffff;
+  --bar: #4c72b0;
+  --code-bg: #f3f6fa;
+  --output-bg: transparent;
+  --sidebar-bg: #f8fafc;
+  --sidebar-text: #333b46;
+  --sidebar-accent: #35598f;
+  --sidebar-current: #e3eaf4;
+  --c-keyword: #6a4c9c;
+  --c-string: #2c7340;
+  --c-number: #a64b14;
+  --c-function: #35598f;
+  --c-comment: #626b77;
+  --sidebar-width: 310px;
+}
+.coal {
+  --bg: #141617;
+  --text: #c5ccd3;
+  --muted: #98a3ad;
+  --surface: #1f2326;
+  --line: #363c41;
+  --accent: #8db4e8;
+  --accent-text: #141617;
+  --bar: #6f96d1;
+  --code-bg: #1f2326;
+  --sidebar-bg: #1c1f21;
+  --sidebar-text: #bcc5cd;
+  --sidebar-accent: #8db4e8;
+  --sidebar-current: #2b3238;
+  --c-keyword: #bba9ea;
+  --c-string: #8ecf9e;
+  --c-number: #eaa878;
+  --c-function: #8db4e8;
+  --c-comment: #929ca6;
+}
+.navy {
+  --bg: #161923;
+  --text: #c9cbdc;
+  --muted: #9b9eb5;
+  --surface: #212636;
+  --line: #363d54;
+  --accent: #8db4e8;
+  --accent-text: #161923;
+  --bar: #6f96d1;
+  --code-bg: #212636;
+  --sidebar-bg: #1d2230;
+  --sidebar-text: #c3c5d8;
+  --sidebar-accent: #8db4e8;
+  --sidebar-current: #2d3449;
+  --c-keyword: #bba9ea;
+  --c-string: #8ecf9e;
+  --c-number: #eaa878;
+  --c-function: #8db4e8;
+  --c-comment: #989cb3;
+}
+.rust {
+  --bg: #e1e1db;
+  --text: #262625;
+  --muted: #55524d;
+  --surface: #d3d3cb;
+  --line: #b9b7ad;
+  --accent: #2b4c7e;
+  --bar: #4c72b0;
+  --code-bg: #d3d3cb;
+  --sidebar-bg: #3b2e2a;
+  --sidebar-text: #dcd6d2;
+  --sidebar-accent: #f0ae7c;
+  --sidebar-current: #54433d;
+  --c-keyword: #573c87;
+  --c-string: #1f5a30;
+  --c-number: #853808;
+  --c-function: #2b4c7e;
+  --c-comment: #55524d;
+}
+
+/* Scrollbars follow the dark themes */
+:root:has(body.coal),
+:root:has(body.navy) {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-padding-top: 70px;
+}
+html,
+body {
+  font-family: "Noto Sans", "Noto Sans Arabic", sans-serif;
+}
+body {
+  margin: 0;
+}
+body[class] {
+  color: var(--text);
+  background-color: var(--bg);
+}
+:focus-visible {
+  outline: 3px solid var(--bar);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Page and sidebar ---------- */
+
+.page-wrapper,
+.sidebar-hidden .page-wrapper,
+.sidebar-visible .page-wrapper {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  margin-right: var(--sidebar-width);
+  transition: margin-right 0.3s;
+}
+.sidebar-hidden .page-wrapper {
+  margin-right: 0;
+}
+.page {
+  position: static;
+  padding: 0;
+}
+
+.sidebar,
+.sidebar-hidden .sidebar,
+.sidebar-visible .sidebar {
+  position: fixed;
+  left: auto;
+  right: 0;
+  width: var(--sidebar-width);
+  padding: 20px 14px 40px;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--line);
+  font-size: 0.95rem;
+  transition: right 0.3s, visibility 0.3s;
+}
+.sidebar-hidden .sidebar {
+  right: calc(-1 * var(--sidebar-width));
+  visibility: hidden;
+}
+body[class] .sidebar {
+  color: var(--sidebar-text);
+  background-color: var(--sidebar-bg);
+}
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.7;
+}
+.sidebar hr {
+  margin: 12px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.sidebar .part {
+  padding: 4px 8px;
+  font-weight: 700;
+}
+.sidebar .row {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 6px;
+}
+body[class] .sidebar a {
+  flex: 1;
+  display: flex;
+  padding: 5px 8px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+}
+body[class] .sidebar a:hover {
+  color: var(--sidebar-accent);
+}
+.sidebar .current > .row {
+  background: var(--sidebar-current);
+}
+body[class] .sidebar .current > .row a {
+  color: var(--sidebar-accent);
+  font-weight: 700;
+}
+.sidebar .number {
+  flex: none;
+  width: 1.9em;
+}
+.sidebar .lessons {
+  margin: 2px 18px 8px 0;
+  border-right: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.sidebar .lessons[hidden] {
+  display: none;
+}
+.lessons-toggle {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lessons-toggle .fa {
+  transition: transform 0.2s;
+}
+.lessons-toggle[aria-expanded="true"] .fa {
+  transform: rotate(-90deg);
+}
+
+/* ---------- Toolbar ---------- */
+
+.menu-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: auto;
+  direction: rtl;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.menu-bar .tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+}
+.menu-bar .gap {
+  flex: 1;
+}
+body[class] .tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+body[class] .tool:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+body[class] .menu-bar .tool i {
+  margin: 0;
+  color: inherit;
+  line-height: 1;
+  font-size: 1.1rem;
+}
+body[class] .theme-popup {
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  z-index: 1000;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+body[class] .theme-popup .theme {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+body[class] .theme-popup .theme:hover,
+body[class] .theme-popup .theme[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+}
+.go-back-top {
+  bottom: 18px;
+  left: 18px;
+  margin: 0;
+  z-index: 15;
+}
+body[class] .go-back-top {
+  position: fixed;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  visibility: hidden;
+}
+body[class] .go-back-top.shown {
+  visibility: visible;
+}
+
+/* ---------- Text ---------- */
+
+.content {
+  max-width: 50rem;
+  padding: 28px 24px 60px;
+  font-size: 1.125rem;
+  line-height: 1.95;
+}
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5 {
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.content h1 {
+  margin: 0.2em 0 1em;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.content h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+.content h3 {
+  margin: 1.9em 0 0.5em;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.content h4,
+.content h5 {
+  margin: 1.7em 0 0.4em;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+body[class] .content a:link,
+body[class] .content a:visited {
+  color: var(--accent);
+}
+body[class] .content .header:link,
+body[class] .content .header:visited {
+  color: inherit;
+}
+.content p,
+.content li {
+  overflow-wrap: anywhere;
+}
+.content p a:not(.button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+body[class] .content .book-title,
+body[class] .content .book-title:visited {
+  color: var(--muted);
+  font-size: 1rem;
+}
+/* Charts have transparent or white backgrounds, so keep them on white in dark themes */
+.content img:not(.emoji) {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+}
+body[class] blockquote {
+  margin: 1.6em 0;
+  padding: 4px 20px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrapper {
+  margin: 1.6em 0;
+}
+.content table {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+body[class] .content table td,
+body[class] .content table th {
+  padding: 7px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+body[class] .content table thead,
+body[class] .content table thead tr {
+  border: 0;
+  background: var(--surface);
+}
+body[class] .content table tbody tr:nth-child(2n) {
+  background: none;
+}
+
+/* ---------- Code ---------- */
+
+.content code,
+.content pre,
+.content .regex {
+  font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+}
+.content pre {
+  margin: 0;
+}
+.content div.language-python,
+.content div.language-ruby,
+.content .regex {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.content div.language-python,
+.content .regex {
+  background: var(--code-bg);
+}
+/* The code icon is not needed now that code and output look different */
+.content .language-python::before {
+  content: none;
+}
+/* Output of the code above it */
+.content div.language-ruby {
+  border: 1px solid var(--line);
+  background: var(--output-bg);
+}
+.content div.language-python + div.language-ruby {
+  margin-top: -0.8em;
+}
+.content .regex span {
+  color: #222;
+}
+.content .language-center-result {
+  color: var(--text);
+}
+.content :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: inherit;
+  font-size: 0.88em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.language-python .k,
+.language-python .kn,
+.language-python .kp,
+.language-python .ow,
+.language-python .bp { color: var(--c-keyword); }
+.language-python .s,
+.language-python .s1,
+.language-python .s2,
+.language-python .sa,
+.language-python .sb,
+.language-python .sr,
+.language-python .se { color: var(--c-string); }
+.language-python .mi,
+.language-python .mf,
+.language-python .mo,
+.language-python .mh,
+.language-python .si { color: var(--c-number); }
+.language-python .nf,
+.language-python .nb,
+.language-python .nc { color: var(--c-function); }
+.language-python .c1,
+.language-python .c { color: var(--c-comment); }
+
+/* ---------- Chapter contents ---------- */
+
+.toc {
+  margin: 0 0 2.5em;
+  padding: 18px 24px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.toc .toc-title {
+  margin: 0 0 8px;
+  font-family: "Noto Kufi Arabic", sans-serif;
+  font-weight: 700;
+}
+.toc ul {
+  margin: 0;
+  padding: 0 20px 0 0;
+}
+.toc > ul {
+  padding: 0;
+  list-style: none;
+}
+.toc > ul > li {
+  margin: 8px 0;
+}
+.toc > ul > li > a {
+  font-weight: 700;
+}
+.toc > ul > li > ul {
+  font-size: 0.94rem;
+}
+
+/* ---------- Previous and next ---------- */
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 70px;
+}
+body[class] .content .pager a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+body[class] .content .pager a:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.pager .pager-next {
+  grid-column: 2;
+  text-align: left;
+}
+.pager small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Home page ---------- */
+
+.content .home-title {
+  margin: 0.4em 0 0.3em;
+  font-size: clamp(2.1rem, 6vw, 3.3rem);
+  line-height: 1.45;
+}
+.home-lead {
+  max-width: 38rem;
+  margin: 0 0 1.4em;
+  font-size: 1.2rem;
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 3em;
+}
+body[class] .content .button {
+  padding: 9px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body[class] .content .button:hover {
+  background: var(--surface);
+}
+body[class] .content .button-main:link,
+body[class] .content .button-main:visited {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+body[class] .content .button-main:hover {
+  background: var(--bar);
+}
+/* The contents list is also a bar chart of how long each chapter is */
+.chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.6;
+}
+.chapters li {
+  border-bottom: 1px solid var(--line);
+}
+body[class] .content .chapters a {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) 34%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+body[class] .content .chapters a:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+.chapters .number {
+  color: var(--muted);
+}
+.chapters .bar {
+  display: block;
+  height: 12px;
+  border-radius: 6px 0 0 6px;
+  background: var(--bar);
+}
+.chart-note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media only screen and (max-width: 1060px) {
+  .page-wrapper,
+  .sidebar-hidden .page-wrapper,
+  .sidebar-visible .page-wrapper {
+    margin-right: 0;
+  }
+  .sidebar,
+  .sidebar-hidden .sidebar,
+  .sidebar-visible .sidebar {
+    left: auto;
+    right: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+  }
+  .sidebar-open .sidebar {
+    right: 0;
+    visibility: visible;
+  }
+  .sidebar {
+    padding-top: 0;
+  }
+  .sidebar-close {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--sidebar-bg);
+  }
+}
+@media only screen and (max-width: 600px) {
+  .content {
+    padding: 20px 16px 50px;
+    font-size: 1.0625rem;
+  }
+  .content h1 { font-size: 1.6rem; }
+  .content h2 { font-size: 1.35rem; }
+  .content h3 { font-size: 1.15rem; }
+  .menu-bar .tools { padding: 4px 6px; }
+  .tool-extra { display: none !important; }
+  .toc { padding: 14px 16px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .pager-next { grid-column: 1; }
+  body[class] .content .chapters a { grid-template-columns: 1.7em minmax(0, 1fr) 24%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .page-wrapper,
+  .lessons-toggle .fa { transition: none !important; }
+}
+@media print {
+  .sidebar,
+  .menu-bar,
+  .pager { display: none !important; }
+  .page-wrapper { margin: 0 !important; }
+}

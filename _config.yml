@@ -55,3 +55,9 @@ plugins:
   - jemoji
   - jekyll-seo-tag
   - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: "files"
+    values:
+      sitemap: false

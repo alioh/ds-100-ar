@@ -66,9 +66,8 @@ with sync_playwright() as p:
 
     # Interactive maps become pictures
     for frame in page.query_selector_all("iframe"):
-        html = base64.b64decode(frame.get_attribute("src").split("base64,", 1)[1]).decode("utf-8")
         view = browser.new_page(viewport={"width": 900, "height": 540}, device_scale_factor=1.5)
-        view.set_content(html, wait_until="networkidle")
+        view.goto(frame.evaluate("f => f.src"), wait_until="networkidle")
         view.wait_for_timeout(1500)
         shot = base64.b64encode(view.screenshot(type="png")).decode()
         view.close()

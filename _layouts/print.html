@@ -1,0 +1,133 @@
+<!DOCTYPE HTML>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>{{ site.title }}</title>
+<meta name="author" content="{{ site.author }}">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@400;700&display=block" rel="stylesheet">
+<style>
+{% include print.css %}
+{% for chapter in site.posts reversed %}
+@page section{{ forloop.index }} { @top-right { content: "{% if chapter.chapter_text and chapter.chapter_text != '' %}{{ chapter.chapter_text }}: {% endif %}{{ chapter.title }}"; direction: rtl; font: 9pt "Noto Sans", "Noto Sans Arabic"; color: #5c6470; } }
+#section{{ forloop.index }} { page: section{{ forloop.index }}; }
+{% endfor %}
+</style>
+</head>
+<body>
+{% assign longest = 0 %}
+{% for chapter in site.posts %}{% assign words = chapter.content | strip_html | number_of_words %}{% if words > longest %}{% assign longest = words %}{% endif %}{% endfor %}
+
+<section class="cover">
+  <div class="title kufi">{{ site.title }}</div>
+  <div class="subtitle">النسخة العربية من كتاب مادة داتا 100<br>في جامعة كاليفورنيا - بيركلي</div>
+  <div class="people">تأليف: سام لاو، جوي غونزاليس و ديب نولان<br>ترجمة: {{ site.author }}</div>
+  <div class="bars">{% for chapter in site.posts reversed %}{% if chapter.appendix %}{% break %}{% endif %}{% if chapter.chapter_number %}{% assign words = chapter.content | strip_html | number_of_words %}<i style="width: {{ words | times: 88 | divided_by: longest }}%"></i>{% endif %}{% endfor %}</div>
+  <div class="edition"><span id="edition"></span><a href="{{ site.url }}/" dir="ltr">ds100.alioh.com</a></div>
+</section>
+
+<nav class="contents">
+  <h1>المحتويات</h1>
+  <ol>
+  {% for chapter in site.posts reversed %}{% assign section = forloop.index %}
+    <li>
+      <a class="chapter-row" href="#section{{ section }}">{% if chapter.chapter_text == 'ملحق' %}<span>ملحق {{ chapter.chapter_number }}: {{ chapter.title }}</span>{% elsif chapter.chapter_number %}<b>{{ chapter.chapter_number }}</b><span>{{ chapter.title }}</span>{% else %}<span>{{ chapter.title }}</span>{% endif %}<i></i></a>
+      <ul class="lessons" data-section="section{{ section }}"></ul>
+    </li>
+  {% endfor %}
+  </ol>
+</nav>
+
+<main>
+{% for chapter in site.posts reversed %}
+<section class="chapter" id="section{{ forloop.index }}" data-url="{{ chapter.url }}">
+<h1>{% if chapter.chapter_text == 'ملحق' %}<small>ملحق {{ chapter.chapter_number }}</small>{% elsif chapter.chapter_text and chapter.chapter_text != '' %}<small>{{ chapter.chapter_text }}</small>{% endif %}{{ chapter.title }}</h1>
+{{ chapter.content }}
+</section>
+{% endfor %}
+</main>
+
+<script>
+(function(){
+  var SITE = "{{ site.url }}";
+  var all = function(s, r){ return Array.from((r || document).querySelectorAll(s)); };
+  var clean = function(t){ return t.replace(/\s+/g, " ").trim(); };
+  var decode = function(t){ try { return decodeURIComponent(t); } catch(e) { return t; } };
+  var sections = {}, targets = {};
+
+  // Headings repeat between chapters, so give each one its own id
+  all(".chapter").forEach(function(sec){
+    sections[sec.dataset.url] = sec.id;
+    targets[sec.id] = {};
+    all("h2, h3, h4, h5", sec).forEach(function(h, n){
+      if (h.id) { targets[sec.id][h.id] = sec.id + "-" + n; }
+      targets[sec.id][clean(h.textContent)] = targets[sec.id][clean(h.textContent)] || sec.id + "-" + n;
+      h.id = sec.id + "-" + n;
+    });
+    var list = document.querySelector('[data-section="' + sec.id + '"]');
+    all("h2", sec).forEach(function(h){
+      if (clean(h.textContent) === "مقدمة") { return; }
+      var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+      a.href = "#" + h.id; s.textContent = h.textContent; a.append(s, document.createElement("i")); li.append(a); list.append(li);
+    });
+  });
+
+  // Links between chapters jump inside the PDF, files open from the site
+  all(".chapter a[href]").forEach(function(a){
+    var href = a.getAttribute("href"), sec = a.closest(".chapter").id;
+    if (!/^[#\/]/.test(href)) { return; }
+    var parts = href.split("#"), path = parts[0], hash = clean(decode(parts[1] || ""));
+    var id = path ? sections[path] : sec;
+    if (id) { a.setAttribute("href", "#" + (hash && targets[id][hash] || id)); if (hash && !targets[id][hash]) { a.dataset.missing = href; } }
+    else { a.setAttribute("href", SITE + href); }
+  });
+
+  // Moving images cannot play in a PDF
+  all('.chapter img[src$=".gif"]').forEach(function(img){
+    var a = document.createElement("a");
+    a.className = "animated-note";
+    a.href = SITE + img.closest(".chapter").dataset.url;
+    a.textContent = "صورة متحركة، شاهدها في النسخة الإلكترونية";
+    img.after(a);
+  });
+  all(".chapter img").forEach(function(img){ if (img.parentElement.tagName === "P") { img.parentElement.classList.add("figure"); } });
+
+  // Keep short code and tables on one page, next to the text that introduces them
+  all(".chapter div.language-python, .chapter div.language-ruby").forEach(function(el){
+    if (el.textContent.split("\n").length < 26) { el.classList.add("keep"); }
+    var p = el.previousElementSibling;
+    if (p && (p.tagName === "P" || p.matches("div.language-python") && el.matches("div.language-ruby"))) { p.classList.add("lead-in"); }
+  });
+  all(".chapter table").forEach(function(t){
+    var box = document.createElement("div"); box.className = "table-box"; t.before(box); box.append(t);
+    if (t.rows.length < 16) { box.classList.add("keep"); }
+  });
+
+  // Shrink what is wider than the page. Called once the equations are drawn.
+  window.fitToPage = function(){
+    var n = 0;
+    all(".table-box").forEach(function(b){
+      var t = b.firstElementChild, k = b.clientWidth / t.scrollWidth;
+      if (k < 0.995) { t.style.zoom = Math.max(k * 0.99, 0.45); n++; }
+    });
+    all(".MJXc-display").forEach(function(d){
+      var m = d.firstElementChild, w = m.getBoundingClientRect().width, k = d.clientWidth / w;
+      if (k < 0.995) { m.style.zoom = k * 0.98; n++; }
+    });
+    return n;
+  };
+  window.setPages = function(pages){
+    all(".contents a").forEach(function(a){ a.dataset.page = pages[a.getAttribute("href").slice(1)] || ""; });
+  };
+  document.getElementById("edition").textContent = "إصدار " + new Intl.DateTimeFormat("ar-u-nu-latn-ca-gregory", {month: "long", year: "numeric"}).format(new Date());
+})();
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, processEnvironments: true },
+    displayAlign: "center", messageStyle: "none"
+  });
+  MathJax.Hub.Queue(function(){ window.mathReady = true; });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+@page {
+  size: A4;
+  margin: 21mm 18mm 18mm;
+  @bottom-center {
+    content: counter(page);
+    font: 9pt "Noto Sans", sans-serif;
+    color: #5c6470;
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-center { content: none; }
+}
+:root {
+  --text: #22272e;
+  --muted: #5c6470;
+  --accent: #35598f;
+  --line: #cfd8e3;
+  --surface: #e9eff7;
+}
+* { box-sizing: border-box; }
+html {
+  font-family: "Noto Sans", "Noto Sans Arabic", "Segoe UI Emoji", sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.75;
+  color: var(--text);
+  print-color-adjust: exact;
+}
+body { margin: 0; }
+h1, h2, h3, h4, h5, .kufi { font-family: "Noto Kufi Arabic", "Noto Sans", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+
+/* Cover: one bar for every chapter, as long as the chapter is */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 296.9mm;
+  padding: 34mm 22mm 0;
+  overflow: hidden;
+  background: #22406f;
+  color: #fff;
+}
+.cover .title { font-size: 40pt; font-weight: 700; line-height: 1.5; text-wrap: balance; }
+.cover .subtitle { margin-top: 6mm; font-size: 14pt; line-height: 1.8; }
+.cover .people { margin-top: 12mm; font-size: 12pt; line-height: 1.9; }
+.cover .bars { position: absolute; right: 0; bottom: 34mm; width: 100%; }
+.cover .bars i { display: block; height: 3.6mm; margin-bottom: 2.1mm; background: #8fb0e0; }
+.cover .edition {
+  position: absolute; right: 22mm; left: 22mm; bottom: 13mm;
+  display: flex; justify-content: space-between; font-size: 11pt;
+}
+.cover a { color: #fff; }
+
+/* Contents */
+.contents { break-before: page; }
+.contents ol, .contents ul { margin: 0; padding: 0; list-style: none; }
+.contents li { break-inside: avoid; }
+.contents a { display: flex; align-items: baseline; color: inherit; }
+.contents a::after { content: attr(data-page); order: 3; min-width: 9mm; text-align: left; }
+.contents a i { flex: 1; margin: 0 2mm; border-bottom: 1px dotted #9aa5b4; }
+.contents .chapter-row { margin-top: 2.2mm; font-weight: 700; break-after: avoid; }
+.contents .chapter-row b { width: 9mm; color: var(--accent); }
+.contents .lessons { padding-right: 9mm; font-size: 9.2pt; line-height: 1.6; }
+
+/* Chapters */
+.chapter { break-before: page; }
+h1, h2, h3, h4, h5 { break-after: avoid; line-height: 1.6; }
+h1 { margin: 0 0 9mm; font-size: 23pt; padding-bottom: 4mm; border-bottom: 2.5pt solid #4c72b0; }
+h1 small { display: block; font-size: 12pt; color: var(--accent); }
+h2 { margin: 8mm 0 2.5mm; font-size: 16pt; }
+h3 { margin: 7mm 0 2mm; font-size: 13pt; }
+h4, h5 { margin: 5mm 0 1.5mm; font-size: 11pt; }
+p { margin: 0 0 2.6mm; orphans: 2; widows: 2; overflow-wrap: anywhere; }
+ul, ol { margin: 0 0 3mm; padding: 0 6mm 0 0; }
+li { overflow-wrap: anywhere; }
+blockquote {
+  margin: 4mm 0; padding: 3mm 5mm; border-radius: 4px;
+  border: 1px solid #dcb960; background: #fff6dc; box-decoration-break: clone;
+}
+blockquote::before {
+  content: "تعليق المترجم"; display: block; break-after: avoid;
+  color: #7a5200; font-size: 9pt; font-weight: 700;
+}
+blockquote.plain-box { border-color: #b4c1d3; background: var(--surface); }
+blockquote.plain-box::before { content: none; }
+blockquote > :last-child { margin-bottom: 0; }
+hr { border: 0; border-top: 1px solid var(--line); }
+
+/* Images and maps */
+img { max-width: 100%; max-height: 72mm; height: auto; break-inside: avoid; }
+.figure { text-align: center; break-inside: avoid; }
+.animated-note { display: block; margin-top: 1mm; font-size: 8.5pt; color: var(--muted); }
+
+/* Tables */
+.table-box { margin: 3mm 0; }
+table { margin: 0 auto; border-collapse: collapse; font-size: 9pt; line-height: 1.5; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { padding: 1.3mm 3mm; border-bottom: 1px solid var(--line); text-align: center; }
+thead th, thead td { background: var(--surface); font-weight: 700; }
+
+/* Code */
+code, pre, .regex { font-family: Consolas, "Noto Sans Arabic", monospace; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { white-space: inherit; }
+div.language-python, div.language-ruby, .regex {
+  display: block; direction: ltr; text-align: left; margin: 3.5mm 0; padding: 2.6mm 4mm;
+  border: 1px solid #b4c1d3; border-radius: 4px;
+  font-size: 8.6pt; line-height: 1.5; box-decoration-break: clone;
+}
+div.language-python, .regex { background: #edf1f7; }
+div.language-python + div.language-ruby { margin-top: -2mm; }
+.language-center-result { display: block; direction: ltr; text-align: center; font-size: 9pt; }
+.keep { break-inside: avoid; }
+.lead-in { break-after: avoid; }
+.regex span { background: #ffec80; }
+:not(pre) > code { padding: 0 1mm; border-radius: 3px; background: #edf1f7; font-size: 0.9em; direction: ltr; unicode-bidi: isolate; }
+.k, .kn, .kp, .ow, .bp { color: #6a4c9c; }
+.s, .s1, .s2, .sa, .sb, .sr, .se { color: #2c7340; }
+.mi, .mf, .mo, .mh, .si { color: #a64b14; }
+.language-python .nf, .language-python .nb, .nc { color: #35598f; }
+.c, .c1 { color: #5a6370; }
+.language-ruby span { color: inherit; }
+
+/* Equations */
+.MJXc-display { margin: 3mm 0 !important; break-inside: avoid; }

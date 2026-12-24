@@ -43,6 +43,7 @@ permalink:        /:categories/:title
 exclude:
 - _drafts
 - reference.md
+- tools
 - Gemfile
 - Gemfile.lock
 

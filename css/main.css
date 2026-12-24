@@ -897,11 +897,6 @@ table thead td {
   margin-top: 10px;
 }
 
-/* Do not leave an empty box when AdSense has no ad to show */
-ins.adsbygoogle[data-ad-status="unfilled"] {
-  display: none !important;
-}
-
 .table-wrapper {
   max-width: 100%;
 }

@@ -22,7 +22,6 @@ collections:
 #   style:    expanded
 
 google_analytics: G-HNYMNKDW0Y
-google_ad_client: ca-pub-8513572715092457
 
 # markdown render engine.
 markdown:         kramdown

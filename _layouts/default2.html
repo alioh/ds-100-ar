@@ -2,9 +2,6 @@
 <html lang="ar">
     <head>
         {% include analytics.html %}
-        {% if site.google_ad_client %}
-            {% include google_adsense.html %}
-        {% endif %} 
 
         <meta charset="UTF-8">
         <title>{{ site.title }}{% if page.chapter_text and page.chapter_text != '' %} - {{ page.chapter_text }}: {{ page.title }}{% elsif page.title %} - {{ page.title }}{% endif %}</title>
@@ -72,20 +69,6 @@
                         <hr class="solid">
                     {% endif %}
                 {% endfor %}
-
-                <div class="entry">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                    <!-- HorizontalAds -->
-                    <ins class="adsbygoogle"
-                        style="display:block"
-                        data-ad-client="ca-pub-8513572715092457"
-                        data-ad-slot="6489142684"
-                        data-ad-format="vertical"
-                        data-full-width-responsive="true"></ins>
-                    <script>
-                        (adsbygoogle = window.adsbygoogle || []).push({});
-                    </script>
-                </div>
             </ul>
         </div>
 

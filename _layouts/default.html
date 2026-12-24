@@ -29,9 +29,6 @@
             }
         </script>
         
-        <!-- Google AdSense Auto Ads -->
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8513572715092457" crossorigin="anonymous"></script>
-        
         <!-- SEO tags -->
         {% seo title=false %}
     </head>
@@ -108,8 +105,6 @@
                 </div>
 
                 <div id="content" class="content">
-                    {% if page.url == '/' %}{% include ad_unit.html %}{% endif %}
-                    
                     {% if page.url != '/' %}<h1><a id="translator-button" href="{{ site.baseurl }}">{{ site.title }}</a></h1>
 
                     <h2>{% if page.chapter_text and page.chapter_text != '' %}{{page.chapter_text}}: {% endif %}{{page.title}}</h2>
@@ -138,7 +133,6 @@
                     <br>
                     </blockquote>
                     {% endif %}
-                    {% include ad_unit.html %}
                     {% endif %}
                     {{ content }}
                     <br>

@@ -8,9 +8,9 @@ description: 'كتاب مترجم للعربية عن مبادئ وتقنيات 
 ########
 # more settings
 
-url:              'https://alioh.github.io'
+url:              'https://ds100.alioh.com'
 lang:             ar
-baseurl:          '/ds-100-ar'
+baseurl:          ''
 rss:              RSS
 
 collections:

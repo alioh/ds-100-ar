@@ -1,16 +1,16 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="ar">
     <head>
         {% include analytics.html %}
         
         <meta charset="UTF-8">
-        <title>{{ site.title }} {% if page.chapter_text %} - {{ page.chapter_text }}: {{ page.title }} {% endif %} </title>
+        <title>{{ site.title }}{% if page.chapter_text and page.chapter_text != '' %} - {{ page.chapter_text }}: {{ page.title }}{% elsif page.title %} - {{ page.title }}{% endif %}</title>
 
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/css/main.css">
         <link href='https://fonts.googleapis.com/css?family=Calibri:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 
         <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -33,7 +33,7 @@
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8513572715092457" crossorigin="anonymous"></script>
         
         <!-- SEO tags -->
-        {% seo %}
+        {% seo title=false %}
     </head>
     <body>
         <!-- Set the theme before any content is loaded, prevents flash -->
@@ -50,7 +50,8 @@
             else if (sidebar === "visible") { $("html").addClass("sidebar-visible") }
         </script>
         
-        <div id="sidebar" class="sidebar" dir="rtl">          
+        <div id="sidebar" class="sidebar" dir="rtl">
+            <button id="sidebar-close" class="sidebar-close" type="button">إغلاق الفهرس &times;</button>
             <ul class="chapter">
                 <li><a href="{{ site.baseurl }}/"><strong>الصفحة الرئيسية</strong></a><hr class="solid"></li>
                 {% for chapter in site.posts reversed %}
@@ -107,22 +108,13 @@
                 </div>
 
                 <div id="content" class="content">
-
-<!-- ds-100-ar -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-8513572715092457"
-     data-ad-slot="2091870277"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+                    {% if page.url == '/' %}{% include ad_unit.html %}{% endif %}
                     
-                    {% if page.url == '/' %}{% elsif page.url == '/translation-reference/' %}{% else %}<h1><a id="translator-button" href="{{ site.baseurl }}">{{ site.title }}</a></h1>
+                    {% if page.url != '/' %}<h1><a id="translator-button" href="{{ site.baseurl }}">{{ site.title }}</a></h1>
 
-                    <h2>{{page.chapter_text}}: {{page.title}}</h2>
+                    <h2>{% if page.chapter_text and page.chapter_text != '' %}{{page.chapter_text}}: {% endif %}{{page.title}}</h2>
 
+                    {% if page.chapter_lessons %}
                     <blockquote>
                     <p style="font-size: 1.35em; font-weight: bold;">فهرس الفصل:</p>
                     {% for lesson in page.chapter_lessons %}
@@ -145,6 +137,8 @@
                     {% endfor %}
                     <br>
                     </blockquote>
+                    {% endif %}
+                    {% include ad_unit.html %}
                     {% endif %}
                     {{ content }}
                     <br>

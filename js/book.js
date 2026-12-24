@@ -52,8 +52,30 @@ $( document ).ready(function() {
     });
 
 
+    // Let wide tables scroll on their own instead of widening the page
+    content.find("table").wrap("<div class=\"table-wrapper\"></div>");
+
+
+    // On small screens the sidebar opens over the page and always starts closed
+    var small_screen = window.matchMedia("(max-width: 1060px)");
+    var backdrop = $("<div class=\"sidebar-backdrop\"></div>").appendTo("body");
+
+    function close_sidebar() { html.removeClass("sidebar-open"); }
+
+    backdrop.click(close_sidebar);
+    $("#sidebar-close").click(close_sidebar);
+    sidebar.on("click", "a", close_sidebar);
+    $(document).on("keydown", function (e) {
+        if (e.keyCode === 27) { close_sidebar(); }
+    });
+
+
     // Toggle sidebar
     $("#sidebar-toggle").click(function(event){
+        if (small_screen.matches) {
+            html.toggleClass("sidebar-open");
+            return;
+        }
         if ( html.hasClass("sidebar-hidden") ) {
             html.removeClass("sidebar-hidden").addClass("sidebar-visible");
             localStorage.setItem('sidebar', 'visible');
@@ -61,13 +83,9 @@ $( document ).ready(function() {
             html.removeClass("sidebar-visible").addClass("sidebar-hidden");
             localStorage.setItem('sidebar', 'hidden');
         } else {
-            if(sidebar.position().left === 0){
-                html.addClass("sidebar-hidden");
-                localStorage.setItem('sidebar', 'hidden');
-            } else {
-                html.addClass("sidebar-visible");
-                localStorage.setItem('sidebar', 'visible');
-            }
+            // On large screens the sidebar starts open
+            html.addClass("sidebar-hidden");
+            localStorage.setItem('sidebar', 'hidden');
         }
     });
 

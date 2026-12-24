@@ -53,4 +53,4 @@
 [raghad]: https://www.linkedin.com/in/raghad-aati/
 [ghadeer]: https://www.linkedin.com/in/ghadeer-mohammed-441b8517b/
 [shroog]: https://www.linkedin.com/in/shuruqhuraysi/
-[blogpost]: https://alioh.github.io/ds100ar/
+[blogpost]: https://alioh.com/ds100ar/

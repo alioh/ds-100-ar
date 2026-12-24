@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="ar">
     <head>
         {% include analytics.html %}
         {% if site.google_ad_client %}
@@ -7,13 +7,13 @@
         {% endif %} 
 
         <meta charset="UTF-8">
-        <title>{{ site.title }} {% if page.chapter_text %} - {{ page.chapter_text }}: {{ page.title }} {% endif %} </title>
+        <title>{{ site.title }}{% if page.chapter_text and page.chapter_text != '' %} - {{ page.chapter_text }}: {{ page.title }}{% elsif page.title %} - {{ page.title }}{% endif %}</title>
 
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/css/main.css">
         <link href='https://fonts.googleapis.com/css?family=Calibri:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 
         <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -31,6 +31,9 @@
                 document.write(unescape("%3Cscript src='jquery.js'%3E%3C/script%3E"));
             }
         </script>
+
+        <!-- SEO tags -->
+        {% seo title=false %}
     </head>
     <body>
         <!-- Set the theme before any content is loaded, prevents flash -->
@@ -48,6 +51,7 @@
         </script>
         
         <div id="sidebar" class="sidebar" dir="rtl">
+            <button id="sidebar-close" class="sidebar-close" type="button">إغلاق الفهرس &times;</button>
             <ul class="chapter">
                 <li><a href="{{ site.baseurl }}/"><strong>الصفحة الرئيسية</strong></a><hr class="solid"></li>
                 {% for chapter in site.posts reversed %}

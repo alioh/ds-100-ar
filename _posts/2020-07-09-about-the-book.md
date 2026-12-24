@@ -20,15 +20,15 @@ chapter_arrow: false
 
 أخيراً، نتوقع أيضاً أن القارئ لديه معلومات أساسية عن المشتقات الجزئية [📝][derivativesEN][📝][derivativesAR] ، التدرج في حساب المشتقات [📝][gradientEN][📝][gradientAR]،  جبر المتجهات [📝][vectors]، و جبر المصفوفات [📝][matrixEN][📝][matrixAR]. 
 
-[8.2]: https://www.inferentialthinking.com/chapters/08/2/classifying-by-one-variable.html
-[9.5]: https://www.inferentialthinking.com/chapters/09/5/finding-probabilities.html
-[10.3]: https://www.inferentialthinking.com/chapters/10/3/empirical-distribution-of-a-statistic.html
-[13.4]: https://www.inferentialthinking.com/chapters/13/4/using-confidence-intervals.html
-[16.2]: https://www.inferentialthinking.com/chapters/16/2/inference-for-the-true-slope.html
-[17.1]: https://www.inferentialthinking.com/chapters/17/1/nearest-neighbors.html
+[8.2]: https://inferentialthinking.com/chapters/08/2/Classifying_by_One_Variable.html
+[9.5]: https://inferentialthinking.com/chapters/09/5/Finding_Probabilities.html
+[10.3]: https://inferentialthinking.com/chapters/10/3/Empirical_Distribution_of_a_Statistic.html
+[13.4]: https://inferentialthinking.com/chapters/13/4/Using_Confidence_Intervals.html
+[16.2]: https://inferentialthinking.com/chapters/16/2/Inference_for_the_True_Slope.html
+[17.1]: https://inferentialthinking.com/chapters/17/1/Nearest_Neighbors.html
 [data8]: http://www.data8.org/
 [61a]: https://cs61a.org/
-[bootstrap]: https://towardsdatascience.com/an-introduction-to-the-bootstrap-method-58bcb51b4d60
+[bootstrap]: https://web.archive.org/web/20220903220834/https://towardsdatascience.com/an-introduction-to-the-bootstrap-method-58bcb51b4d60
 [LeastSquaresRegression]: https://www.mathsisfun.com/data/least-squares-regression.html
 [derivativesEN]: https://www.mathsisfun.com/calculus/derivatives-introduction.html
 [derivativesAR]: https://www.youtube.com/watch?v=UPaq_ZOmBeI

@@ -1,5 +1,6 @@
 ---
 title: المكاتب المستخدمة في الكتاب ودوالها
+description: "ملحق: المكاتب المستخدمة في الكتاب ودوالها - من كتاب مبادئ وتقنيات علم البيانات (Data 100) بالعربية. يشمل: Pandas، Seaborn، matplotlib، scikit-learn."
 show_title: true
 chapter_text: ملحق
 show_index: true

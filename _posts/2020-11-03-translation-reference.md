@@ -1,5 +1,6 @@
 ---
 title: المصطلحات العربية وترجمتها
+description: "ملحق: المصطلحات العربية وترجمتها - من كتاب مبادئ وتقنيات علم البيانات (Data 100) بالعربية."
 show_title: true
 chapter_text: ملحق
 show_index: true
@@ -53,7 +54,7 @@ layout: default
 
 
 
-[datasetEN]: https://whatis.techtarget.com/definition/data-set
+[datasetEN]: https://web.archive.org/web/20220324220712/https://whatis.techtarget.com/definition/data-set
 [datasetAR]: https://ar.wikipedia.org/wiki/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA
 [SeriesEN]: https://www.tutorialspoint.com/python_pandas/python_pandas_series.htm
 [ActivationFunctionsEN]: https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
@@ -61,12 +62,12 @@ layout: default
 [ParameterEN]: https://www.statisticshowto.com/what-is-a-parameter-statisticshowto/
 [ParameterAR]: https://www.jmasi.com/ehsa/moqdma.htm
 [SampleAR]: https://www.jmasi.com/ehsa/moqdma.htm
-[GradientDescentEN]: https://towardsdatascience.com/gradient-descent-in-a-nutshell-eaf8c18212f0
+[GradientDescentEN]: https://web.archive.org/web/20190529052534/https://towardsdatascience.com/gradient-descent-in-a-nutshell-eaf8c18212f0
 [VariableAR]: https://www.search-academy.com/article.php?p_id=423993
 [RandomVariableAR]: https://www.youtube.com/watch?v=5HA0TLvWVCQ
 [LossFunctionEN]: https://machinelearningmastery.com/loss-and-loss-functions-for-training-deep-learning-neural-networks/
 [LossFunctionEN2]: https://www.youtube.com/watch?v=n6ZarN3qLxI
-[LossFunctionAR]: https://alioh.github.io/100MLBook-Chapter3/
+[LossFunctionAR]: https://alioh.com/100MLBook-Chapter3/
 [ModelEN]: https://machinelearningmastery.com/difference-between-algorithm-and-model-in-machine-learning/
 [Matrix]: https://www.youtube.com/watch?v=0oGJTQCy4cQ
 [Vector]: https://www.mathsisfun.com/algebra/scalar-vector-matrix.html

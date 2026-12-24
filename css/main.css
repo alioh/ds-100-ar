@@ -1,6 +1,6 @@
 html,
 body {
-  font-family: "Calibri", Calibri;
+  font-family: Calibri, "Noto Sans Arabic", sans-serif;
   color: #333;
 }
 .left {
@@ -895,4 +895,76 @@ table thead td {
 }
 .rust pre > .result {
   margin-top: 10px;
+}
+
+/* Do not leave an empty box when AdSense has no ad to show */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+.table-wrapper {
+  max-width: 100%;
+}
+/* Keep the minus sign before negative numbers in right-to-left tables */
+.table-wrapper td {
+  unicode-bidi: plaintext;
+}
+/* Long equations scroll instead of widening the page */
+.content .MJXc-display {
+  max-width: 100%;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.sidebar-close,
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Small screens: the sidebar slides over the page */
+@media only screen and (max-width: 1060px) {
+  .sidebar,
+  .sidebar-hidden .sidebar,
+  .sidebar-visible .sidebar {
+    position: fixed;
+    left: -300px;
+    max-width: 85vw;
+    z-index: 1000;
+    visibility: hidden;
+    transition: left 0.3s, visibility 0.3s;
+  }
+  .sidebar-open .sidebar {
+    left: 0;
+    visibility: visible;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  }
+  .sidebar-hidden .page-wrapper,
+  .sidebar-visible .page-wrapper {
+    left: 15px;
+  }
+  .sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .sidebar-open body {
+    overflow: hidden;
+  }
+  .sidebar-close {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
 }

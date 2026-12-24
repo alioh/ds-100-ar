@@ -42,4 +42,4 @@ chapter_arrow: false
 [ds100]: http://www.ds100.org/
 [ActivationFunction1]: https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
 [ActivationFunction2]: https://towardsdatascience.com/activation-functions-neural-networks-1cbd9f8d91d6
-[blogpost]: https://alioh.github.io/ds100ar/
+[blogpost]: https://alioh.com/ds100ar/

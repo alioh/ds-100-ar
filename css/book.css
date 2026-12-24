@@ -14,7 +14,6 @@
   --code-line: #b4c1d3;
   --note-bg: #fff6dc;
   --note-line: #dcb960;
-  --note-label: #7a5200;
   --output-bg: transparent;
   --sidebar-bg: #f8fafc;
   --sidebar-text: #333b46;
@@ -40,7 +39,6 @@
   --code-line: #55606a;
   --note-bg: #2b2618;
   --note-line: #75643a;
-  --note-label: #e3bd66;
   --sidebar-bg: #1c1f21;
   --sidebar-text: #bcc5cd;
   --sidebar-accent: #8db4e8;
@@ -64,7 +62,6 @@
   --code-line: #56617f;
   --note-bg: #2c2a2c;
   --note-line: #776846;
-  --note-label: #e3bd66;
   --sidebar-bg: #1d2230;
   --sidebar-text: #c3c5d8;
   --sidebar-accent: #8db4e8;
@@ -87,7 +84,6 @@
   --code-line: #a19e92;
   --note-bg: #f2e3bb;
   --note-line: #b3954a;
-  --note-label: #6b4700;
   --sidebar-bg: #3b2e2a;
   --sidebar-text: #dcd6d2;
   --sidebar-accent: #f0ae7c;
@@ -392,7 +388,7 @@ body[class] .content .book-title:visited {
   height: auto;
   background: #fff;
 }
-/* Notes added by the translator */
+/* Notes */
 body[class] blockquote {
   margin: 1.6em 0;
   padding: 14px 20px;
@@ -400,15 +396,6 @@ body[class] blockquote {
   border-radius: 6px;
   color: var(--text);
   background: var(--note-bg);
-}
-
-body[class] blockquote::before {
-  content: "تعليق المترجم";
-  display: block;
-  margin-bottom: 4px;
-  color: var(--note-label);
-  font-size: 0.9rem;
-  font-weight: 700;
 }
 
 body[class] blockquote > :first-child {
@@ -423,10 +410,6 @@ body[class] blockquote > :last-child {
 body[class] blockquote.plain-box {
   border-color: var(--code-line);
   background: var(--surface);
-}
-
-body[class] blockquote.plain-box::before {
-  content: none;
 }
 
 /* ---------- Tables ---------- */

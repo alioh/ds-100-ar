@@ -5,13 +5,16 @@
   --bg: #ffffff;
   --text: #2a2f36;
   --muted: #5c6470;
-  --surface: #f3f6fa;
+  --surface: #e9eff7;
   --line: #d9e0e9;
   --accent: #35598f;
   --accent-text: #ffffff;
   --bar: #4c72b0;
   --code-bg: #e8edf4;
   --code-line: #b4c1d3;
+  --note-bg: #fff6dc;
+  --note-line: #dcb960;
+  --note-label: #7a5200;
   --output-bg: transparent;
   --sidebar-bg: #f8fafc;
   --sidebar-text: #333b46;
@@ -35,6 +38,9 @@
   --bar: #6f96d1;
   --code-bg: #262c31;
   --code-line: #55606a;
+  --note-bg: #2b2618;
+  --note-line: #75643a;
+  --note-label: #e3bd66;
   --sidebar-bg: #1c1f21;
   --sidebar-text: #bcc5cd;
   --sidebar-accent: #8db4e8;
@@ -56,6 +62,9 @@
   --bar: #6f96d1;
   --code-bg: #272e44;
   --code-line: #56617f;
+  --note-bg: #2c2a2c;
+  --note-line: #776846;
+  --note-label: #e3bd66;
   --sidebar-bg: #1d2230;
   --sidebar-text: #c3c5d8;
   --sidebar-accent: #8db4e8;
@@ -76,6 +85,9 @@
   --bar: #4c72b0;
   --code-bg: #f3f3ee;
   --code-line: #a19e92;
+  --note-bg: #f2e3bb;
+  --note-line: #b3954a;
+  --note-label: #6b4700;
   --sidebar-bg: #3b2e2a;
   --sidebar-text: #dcd6d2;
   --sidebar-accent: #f0ae7c;
@@ -380,13 +392,41 @@ body[class] .content .book-title:visited {
   height: auto;
   background: #fff;
 }
+/* Notes added by the translator */
 body[class] blockquote {
   margin: 1.6em 0;
-  padding: 4px 20px;
-  border: 0;
+  padding: 14px 20px;
+  border: 1px solid var(--note-line);
   border-radius: 6px;
   color: var(--text);
+  background: var(--note-bg);
+}
+
+body[class] blockquote::before {
+  content: "تعليق المترجم";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--note-label);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+body[class] blockquote > :first-child {
+  margin-top: 0;
+}
+
+body[class] blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Quotes and formulas from the book itself */
+body[class] blockquote.plain-box {
+  border-color: var(--code-line);
   background: var(--surface);
+}
+
+body[class] blockquote.plain-box::before {
+  content: none;
 }
 
 /* ---------- Tables ---------- */
@@ -493,6 +533,7 @@ body[class] .content table tbody tr:nth-child(2n) {
 .toc {
   margin: 0 0 2.5em;
   padding: 18px 24px;
+  border: 1px solid var(--code-line);
   border-radius: 6px;
   background: var(--surface);
   font-size: 1rem;
